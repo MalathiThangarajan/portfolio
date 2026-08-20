@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malathi A T — Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1120;
+    --surface: #10182B;
+    --surface-2: #17223B;
+    --line: #263252;
+    --line-soft: #1B2540;
+    --text: #E8EDF5;
+    --muted: #8D97AE;
+    --accent: #F2B84B;
+    --accent-dim: #8a6a2c;
+    --accent-2: #5EC8D8;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      linear-gradient(var(--line-soft) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--accent); color:#0B1120;}
+
+  .wrap{max-width:960px; margin:0 auto; padding:0 28px;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+
+  /* NAV */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,17,32,0.85); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:960px; margin:0 auto;}
+  .logo{font-family:var(--mono); font-weight:700; font-size:15px; letter-spacing:0.5px; color:var(--text);}
+  .logo span{color:var(--accent);}
+  .nav-links{display:flex; gap:28px; font-family:var(--mono); font-size:12.5px; color:var(--muted); letter-spacing:0.5px;}
+  .nav-links a{transition:color .15s;}
+  .nav-links a:hover{color:var(--accent);}
+  @media (max-width:640px){ .nav-links{gap:16px; font-size:11px;} }
+
+  /* HERO */
+  .hero{padding:96px 0 64px; position:relative;}
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; color:var(--accent-2);
+    letter-spacing:2px; text-transform:uppercase; display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:''; width:8px; height:8px; border-radius:50%; background:var(--accent-2); box-shadow:0 0 8px var(--accent-2); display:inline-block;}
+  .hero h1{
+    font-family:var(--sans); font-weight:800; font-size:clamp(34px,6vw,58px);
+    line-height:1.05; letter-spacing:-1px; margin-bottom:18px;
+  }
+  .hero h1 em{font-style:normal; color:var(--accent);}
+  .role-line{font-family:var(--mono); font-size:16px; color:var(--muted); margin-bottom:26px; min-height:24px;}
+  .role-line .cursor{color:var(--accent); animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+  .hero p.lede{max-width:560px; color:var(--muted); font-size:16px; margin-bottom:34px;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:64px;}
+  .btn{
+    font-family:var(--mono); font-size:13px; padding:12px 22px; border-radius:2px;
+    border:1px solid var(--line); letter-spacing:0.3px; transition:all .15s;
+  }
+  .btn.primary{background:var(--accent); color:#0B1120; border-color:var(--accent); font-weight:700;}
+  .btn.primary:hover{background:#ffcb6b;}
+  .btn.ghost{color:var(--text);}
+  .btn.ghost:hover{border-color:var(--accent-2); color:var(--accent-2);}
+
+  /* STACK DIAGRAM — signature element */
+  .stack-diagram{border:1px solid var(--line); background:var(--surface); padding:28px; border-radius:4px; position:relative;}
+  .stack-diagram .label{font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:1.5px; margin-bottom:18px; display:flex; justify-content:space-between;}
+  .layer{
+    display:flex; align-items:center; justify-content:space-between;
+    border:1px solid var(--line); background:var(--surface-2);
+    padding:14px 18px; border-radius:3px; margin-bottom:0;
+    font-family:var(--mono); font-size:13px;
+  }
+  .layer .tag{color:var(--accent-2); font-size:11px; letter-spacing:1px;}
+  .connector{width:1px; height:20px; background:repeating-linear-gradient(var(--accent-dim) 0 4px, transparent 4px 8px); margin:0 auto;}
+  .layer strong{font-weight:500; color:var(--text);}
+  .layer small{color:var(--muted); display:block; margin-top:3px; font-family:var(--sans);}
+
+  /* SECTION shell */
+  section{padding:56px 0; border-top:1px solid var(--line);}
+  .section-head{display:flex; align-items:baseline; gap:14px; margin-bottom:34px;}
+  .section-head .tag{font-family:var(--mono); font-size:12px; color:var(--accent); letter-spacing:1.5px;}
+  .section-head h2{font-size:26px; font-weight:700; letter-spacing:-0.3px;}
+  .section-head::after{content:''; flex:1; height:1px; background:var(--line);}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:40px;}
+  .about-grid p{color:var(--muted); margin-bottom:14px; font-size:15.5px;}
+  .about-grid p strong{color:var(--text); font-weight:600;}
+  .facts{border:1px solid var(--line); background:var(--surface); padding:22px; border-radius:4px; font-family:var(--mono); font-size:13px;}
+  .facts dt{color:var(--muted); font-size:11px; letter-spacing:1px; margin-top:14px;}
+  .facts dt:first-child{margin-top:0;}
+  .facts dd{color:var(--text); margin-top:4px;}
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+
+  /* SKILLS as architecture layers */
+  .skill-groups{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .skill-card{border:1px solid var(--line); background:var(--surface); padding:18px; border-radius:4px;}
+  .skill-card .k{font-family:var(--mono); font-size:11px; color:var(--accent-2); letter-spacing:1.5px; margin-bottom:12px;}
+  .skill-card ul{list-style:none;}
+  .skill-card li{font-size:13.5px; color:var(--text); padding:4px 0; border-bottom:1px dashed var(--line-soft);}
+  .skill-card li:last-child{border-bottom:none;}
+  @media (max-width:760px){ .skill-groups{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .skill-groups{grid-template-columns:1fr;} }
+
+  /* EXPERIENCE timeline (real chronology) */
+  .timeline{border-left:1px solid var(--line); padding-left:26px; margin-left:6px;}
+  .tl-item{position:relative; padding-bottom:34px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{content:''; position:absolute; left:-31px; top:4px; width:9px; height:9px; border-radius:50%; background:var(--bg); border:2px solid var(--accent);}
+  .tl-item .when{font-family:var(--mono); font-size:11.5px; color:var(--muted); letter-spacing:0.5px; margin-bottom:6px;}
+  .tl-item h3{font-size:17px; font-weight:700; margin-bottom:2px;}
+  .tl-item .org{color:var(--accent-2); font-size:13.5px; margin-bottom:10px; font-family:var(--mono);}
+  .tl-item ul{padding-left:18px; color:var(--muted); font-size:14.5px;}
+  .tl-item li{margin-bottom:5px;}
+
+  /* PROJECTS as terminal-style cards */
+  .projects{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .proj-card{border:1px solid var(--line); background:var(--surface); border-radius:4px; overflow:hidden; display:flex; flex-direction:column;}
+  .proj-card .bar{display:flex; gap:6px; padding:10px 14px; background:var(--surface-2); border-bottom:1px solid var(--line);}
+  .proj-card .dot{width:9px; height:9px; border-radius:50%; background:var(--line);}
+  .proj-card .bar span.name{font-family:var(--mono); font-size:11px; color:var(--muted); margin-left:6px;}
+  .proj-card .body{padding:18px; flex:1; display:flex; flex-direction:column;}
+  .proj-card h3{font-size:16.5px; font-weight:700; margin-bottom:8px;}
+  .proj-card .stack{font-family:var(--mono); font-size:11px; color:var(--accent-2); margin-bottom:12px; line-height:1.7;}
+  .proj-card ul{color:var(--muted); font-size:13.8px; padding-left:16px; margin-bottom:0;}
+  .proj-card li{margin-bottom:5px;}
+  @media (max-width:760px){ .projects{grid-template-columns:1fr;} }
+
+  /* CERTS */
+  .certs{display:flex; gap:14px; flex-wrap:wrap;}
+  .cert-chip{border:1px solid var(--line); background:var(--surface); padding:10px 16px; border-radius:20px; font-family:var(--mono); font-size:12.5px; color:var(--text); display:flex; align-items:center; gap:8px;}
+  .cert-chip::before{content:'✓'; color:var(--accent);}
+
+  /* FOOTER / CONTACT */
+  footer{padding:64px 0 48px; text-align:center;}
+  footer h2{font-size:28px; font-weight:800; margin-bottom:10px;}
+  footer p{color:var(--muted); margin-bottom:28px;}
+  .contact-row{display:flex; justify-content:center; gap:20px; flex-wrap:wrap; font-family:var(--mono); font-size:13px; margin-bottom:36px;}
+  .contact-row a{border:1px solid var(--line); padding:10px 18px; border-radius:3px; transition:.15s;}
+  .contact-row a:hover{border-color:var(--accent); color:var(--accent);}
+  .fine{font-family:var(--mono); font-size:11px; color:var(--line); letter-spacing:1px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo">M<span>.</span>AT</div>
+    <nav class="nav-links">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero" style="border-top:none; padding-bottom:0;">
+    <div class="eyebrow">Available for junior full-stack roles</div>
+    <h1>Malathi A T builds <em>full-stack</em> systems that hold up in production.</h1>
+    <div class="role-line">&gt; full-stack developer / java · python · react · node<span class="cursor">_</span></div>
+    <p class="lede">Final-year M.Sc. Software Systems student in Coimbatore, shipping JWT-secured APIs, ML-backed prediction tools, and clean React frontends — with hands-on debugging experience from a live 5-month internship.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#projects">View projects</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+
+    <div class="stack-diagram">
+      <div class="label"><span>SYSTEM.ARCHITECTURE</span><span>full_stack.config</span></div>
+      <div class="layer"><div><strong>Frontend</strong><small>React.js · HTML5 · CSS3 · JavaScript (ES6)</small></div><span class="tag">UI</span></div>
+      <div class="connector"></div>
+      <div class="layer"><div><strong>Backend</strong><small>Node.js · Express.js · Flask · REST APIs</small></div><span class="tag">API</span></div>
+      <div class="connector"></div>
+      <div class="layer"><div><strong>Database</strong><small>MySQL · SQLite</small></div><span class="tag">DATA</span></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-head"><span class="tag">01</span><h2>About</h2></div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a <strong>full-stack developer</strong> with hands-on experience across Java, Python, SQL, and REST APIs, currently completing my M.Sc. in Software Systems at KG College of Arts and Science.</p>
+        <p>I've shipped three complete full-stack projects — including a <strong>production-style expense tracker</strong> with JWT authentication, and a <strong>machine learning-based health risk prediction system</strong> — and spent five months debugging and optimizing a live application as an intern at Easy Design Systems.</p>
+        <p>My interests sit at the intersection of clean backend architecture, practical UI work, and using data — I'm equally comfortable in a database schema, an Express route, or a Power BI dashboard.</p>
+      </div>
+      <dl class="facts">
+        <dt>LOCATION</dt><dd>Coimbatore, Tamil Nadu, IN</dd>
+        <dt>EDUCATION</dt><dd>M.Sc. Software Systems, KG College — CGPA 8.5</dd>
+        <dt>EXPERIENCE</dt><dd>Software Developer Intern, Easy Design Systems</dd>
+        <dt>FOCUS</dt><dd>Full-stack web · APIs · applied ML</dd>
+        <dt>STATUS</dt><dd>Open to junior developer roles</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head"><span class="tag">02</span><h2>Skills</h2></div>
+    <div class="skill-groups">
+      <div class="skill-card">
+        <div class="k">LANGUAGES</div>
+        <ul><li>Java</li><li>Python</li><li>SQL</li><li>JavaScript (ES6)</li></ul>
+      </div>
+      <div class="skill-card">
+        <div class="k">FRONTEND</div>
+        <ul><li>React.js</li><li>HTML5</li><li>CSS3</li></ul>
+      </div>
+      <div class="skill-card">
+        <div class="k">BACKEND</div>
+        <ul><li>Node.js</li><li>Express.js</li><li>Flask</li><li>REST APIs</li></ul>
+      </div>
+      <div class="skill-card">
+        <div class="k">DATABASE</div>
+        <ul><li>MySQL</li><li>SQLite</li></ul>
+      </div>
+      <div class="skill-card">
+        <div class="k">TOOLS & PLATFORMS</div>
+        <ul><li>Git / GitHub</li><li>Postman</li><li>VS Code</li></ul>
+      </div>
+      <div class="skill-card">
+        <div class="k">DATA & ANALYTICS</div>
+        <ul><li>Pandas</li><li>Power BI</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-head"><span class="tag">03</span><h2>Experience</h2></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="when">5 MONTHS</div>
+        <h3>Software Developer Intern</h3>
+        <div class="org">Easy Design Systems, Coimbatore</div>
+        <ul>
+          <li>Built responsive UI components in React/JavaScript, reducing page load inconsistencies across 3 browser environments</li>
+          <li>Debugged and resolved production issues by analyzing logs and collaborating with a 4-member dev team, improving application stability</li>
+          <li>Optimized front-end rendering logic, cutting component re-render time and improving perceived performance</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="when">2022 — PRESENT</div>
+        <h3>M.Sc. Software Systems</h3>
+        <div class="org">KG College of Arts and Science · CGPA 8.5</div>
+        <ul>
+          <li>Coursework and independent projects spanning full-stack development, machine learning, and applied databases</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head"><span class="tag">04</span><h2>Projects</h2></div>
+    <div class="projects">
+      <div class="proj-card">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">expense-tracker</span></div>
+        <div class="body">
+          <h3>Expense Tracker</h3>
+          <div class="stack">React · Node.js · Express · SQLite · JWT · bcrypt.js</div>
+          <ul>
+            <li>Built a RESTful backend with JWT-based authentication and password hashing</li>
+            <li>Designed validated API endpoints with input sanitization and error handling</li>
+            <li>Responsive React frontend for logging, categorizing, and visualizing expenses</li>
+          </ul>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">health-risk-ml</span></div>
+        <div class="body">
+          <h3>Real-Time Genetic Mutation Analysis & Health Risk Forecasting</h3>
+          <div class="stack">Python · Flask · Machine Learning · MySQL</div>
+          <ul>
+            <li>Trained and deployed an ML model to classify health risk levels from mutation datasets</li>
+            <li>Designed a MySQL schema for efficient patient and genetic record queries</li>
+            <li>Built a JS/HTML/CSS frontend displaying real-time predictions via Flask API calls</li>
+          </ul>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">currency-converter.java</span></div>
+        <div class="body">
+          <h3>Currency Converter</h3>
+          <div class="stack">Java · REST API</div>
+          <ul>
+            <li>Java desktop app integrating a live exchange-rate REST API</li>
+            <li>Real-time conversion across 10 currencies</li>
+          </ul>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name">nexasphere.solutions</span></div>
+        <div class="body">
+          <h3>NexaSphere Solutions</h3>
+          <div class="stack">Freelance · Full-stack · ERP · BI</div>
+          <ul>
+            <li>Women-led freelance team based in Chennai serving global clients</li>
+            <li>Full-stack web development, ERP systems, and business intelligence work</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="section-head"><span class="tag">05</span><h2>Certifications</h2></div>
+    <div class="certs">
+      <div class="cert-chip">Web Technologies and Security — Coursera</div>
+      <div class="cert-chip">UI/UX & Graphical Designing — Mayyam</div>
+    </div>
+  </section>
+
+</div>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's build something.</h2>
+    <p>Open to junior full-stack developer roles — happy to talk over email or LinkedIn.</p>
+    <div class="contact-row">
+      <a href="mailto:malathiat8@gmail.com">malathiat8@gmail.com</a>
+      <a href="tel:+919025675615">+91 90256-75615</a>
+      <a href="https://linkedin.com/in/malathithangarajan" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/malathithangarajan" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="fine">COIMBATORE, TAMIL NADU · BUILT WITH REACT / NODE / A LITTLE STUBBORNNESS</div>
+  </div>
+</footer>
+
+<script>
+  const roles = ["full-stack developer / java · python · react · node", "building JWT-secured APIs & ML-backed tools", "final-year M.Sc. Software Systems student"];
+  const el = document.querySelector('.role-line');
+  const cursor = '<span class="cursor">_</span>';
+  let ri = 0, ci = 0, deleting = false;
+
+  function tick(){
+    const full = roles[ri];
+    if(!deleting){
+      ci++;
+      if(ci > full.length){ deleting = true; setTimeout(tick, 1400); return; }
+    } else {
+      ci--;
+      if(ci < 0){ deleting = false; ri = (ri+1) % roles.length; ci = 0; }
+    }
+    el.innerHTML = '&gt; ' + full.slice(0, ci) + cursor;
+    setTimeout(tick, deleting ? 30 : 45);
+  }
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    tick();
+  } else {
+    el.innerHTML = '&gt; ' + roles[0] + cursor;
+  }
+</script>
+
+</body>
+</html>
